@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexTrack Pro: coming soon</title>
+<meta name="description" content="LexTrack Pro is case management software for law firms: court dates, deadlines, documents, billing and a secure client portal in one place. Coming soon.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b08d3c'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='13' text-anchor='middle' fill='%2314284b'%3ELT%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#fff;background:#0b1f3a;overflow-x:hidden}
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:32px clamp(20px,5vw,64px)}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+  .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,44,.9) 0%,rgba(8,22,44,.62) 50%,rgba(8,22,44,.25) 100%),linear-gradient(0deg,rgba(8,22,44,.8) 0%,rgba(8,22,44,0) 50%)}
+  header,main,footer{position:relative}
+  header{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+  .logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#b08d3c;color:#14284b;font-weight:800;font-size:14px}
+  main{margin-top:auto;margin-bottom:auto;max-width:640px;padding:48px 0}
+  .tag{display:inline-block;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700;color:#14284b;background:#e6c98a;border-radius:999px;padding:6px 14px;margin:0 0 22px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px}
+  h1 em{color:#e6c98a;font-style:italic}
+  p{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#dfe7f2;margin:0 0 24px}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px}
+  li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e6c98a;margin-right:12px;vertical-align:middle}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:#c3cfdf}
+  button{background:rgba(8,22,44,.55);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 15px;font:600 12px inherit;font-family:inherit;cursor:pointer}
+  button:hover{background:rgba(8,22,44,.85)}
+  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (max-width:640px){ul{font-size:15px} main{padding:32px 0}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <video id="v" src="banner.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <header><span class="logo">LT</span>LexTrack Pro</header>
+  <main>
+    <p class="tag">Coming soon</p>
+    <h1>Every case <em>in balance.</em></h1>
+    <p>Case management built for law firms: court dates, deadlines, documents, billing and client updates together in one secure place.</p>
+    <ul>
+      <li>Court dates and deadlines on one calendar</li>
+      <li>Documents viewed and signed inside the app</li>
+      <li>A secure portal for your clients</li>
+    </ul>
+  </main>
+  <footer>
+    <span>&copy; <span id="y">2026</span> LexTrack Pro</span>
+    <button id="m" type="button" aria-label="Play the banner video">&#9654; Play</button>
+  </footer>
+</div>
+<script>
+  var v = document.getElementById("v"), m = document.getElementById("m");
+  document.getElementById("y").textContent = new Date().getFullYear();
+  function show() {
+    var on = !v.paused;
+    m.innerHTML = on ? "&#10074;&#10074; Pause" : "&#9654; Play";
+    m.setAttribute("aria-label", on ? "Pause the banner video" : "Play the banner video");
+  }
+  v.addEventListener("play", show); v.addEventListener("pause", show);
+  m.addEventListener("click", function () { if (v.paused) v.play(); else v.pause(); });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(show);
+</script>
+</body>
+</html>
